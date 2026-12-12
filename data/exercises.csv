@@ -1,0 +1,9 @@
+id,name,posture,kind,default_reps,hold_sec,guide_text,anim_key
+quad_set,허벅지에 힘주기,lying,hold,10,5,누워서 무릎 뒤로 바닥을 꾹 누르세요. 다섯까지 버팁니다.,quad_set
+ankle_pump,발목 까딱이기,lying,count,20,,누워서 발끝을 몸 쪽으로 당겼다가 쭉 미세요.,ankle_pump
+slr,다리 펴고 들어 올리기,lying,count,10,,무릎을 쭉 편 채로 다리를 천천히 들어 올리세요.,slr
+heel_slide,발뒤꿈치 미끄러뜨리기,lying,count,10,,발뒤꿈치를 바닥에 댄 채 엉덩이 쪽으로 천천히 당기세요.,heel_slide
+knee_ext,의자에 앉아 무릎 펴기,chair,count,10,,의자에 깊이 앉아 무릎을 쭉 펴고 천천히 내리세요.,knee_ext
+sit_stand,의자에서 일어나기,chair,count,8,,팔을 가슴에 모으고 천천히 일어났다가 앉으세요.,sit_stand
+heel_raise,의자 잡고 발뒤꿈치 들기,standing,count,10,,의자 등받이를 잡고 발뒤꿈치를 들었다가 내리세요.,heel_raise
+one_leg,의자 잡고 한 발 서기,standing,hold,3,10,의자를 잡고 한 발을 살짝 들어 열까지 버팁니다.,one_leg

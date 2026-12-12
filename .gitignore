@@ -1,0 +1,9 @@
+# 비밀 값과 로컬 파일은 올리지 않습니다
+.env
+.env.*
+*.key
+*.pem
+supabase/.temp/
+node_modules/
+__pycache__/
+.DS_Store
