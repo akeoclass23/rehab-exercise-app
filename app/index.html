@@ -63,8 +63,10 @@ button{cursor:pointer;border:0;background:none}
 .nav button svg{width:28px;height:28px}
 .nav button[aria-current=page]{color:var(--red)}
 .pbar{display:flex;gap:6px;flex:1}
-.pbar i{flex:1;height:8px;border-radius:9px;background:var(--line)}
-.pbar i.on{background:var(--red)}.pbar i.now{background:var(--red2)}
+.pbar button{flex:1;min-height:44px;padding:0;display:flex;align-items:center;cursor:pointer}
+.pbar button::before{content:"";flex:1;height:8px;border-radius:9px;background:var(--line);transition:height .15s}
+.pbar button:hover::before{height:12px}
+.pbar button.on::before{background:var(--red)}.pbar button.now::before{background:var(--red2)}
 .play{padding:12px 16px 0;display:flex;flex-direction:column;gap:12px}
 .ptop{display:flex;gap:12px;align-items:center}
 .x{min-width:52px;min-height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:1rem;font-weight:700}
@@ -466,7 +468,7 @@ function draw(){
 }
 function vPlay(){
   const it=curIt(),e=EX()[it.ex];
-  const pb=run.items.map((x,i)=>`<i class="${i<run.i?'on':i===run.i?'now':''}"></i>`).join('');
+  const E=EX();const pb=run.items.map((x,i)=>`<button class="${i<run.i?'on':i===run.i?'now':''}" data-a="jump" data-v="${i}" aria-label="${i===run.i?'다음 동작으로 넘어가기':`${i+1}번째 동작 ${esc(E[x.ex].name)}(으)로 가기`}"></button>`).join('');
   let m='';
   if(run.modal==='pain')m=`<div class="modal" role="dialog" aria-modal="true" aria-label="얼마나 아프세요"><div class="sheet"><h2>얼마나 아프세요?</h2><div class="faces">
    ${[1,2,3,4].map(l=>`<button class="face" data-a="painlv" data-v="${l}">${face(l)}${['','괜찮아요','조금 아파요','꽤 아파요','많이 아파요'][l]}<small>${['','계속할게요','횟수를 반으로 줄여요','이 동작은 건너뛰어요','운동을 멈춰요'][l]}</small></button>`).join('')}
@@ -663,6 +665,10 @@ document.addEventListener('click',e=>{
       else if(act==='skip'){say('이 동작은 오늘 쉬어 갈게요.');run.i++;if(run.i>=run.items.length)finishRun(true);else{renderPlay();setTimeout(()=>{if(run&&run.phase)enter('intro')},1500);run.phase='rest';run.el=-99}}
       else{finishRun(false);view='stop';render();say('운동은 여기서 멈출게요. 편하게 쉬세요. 계속 아프시면 병원에 꼭 전화해 주세요.')}
       break}
+    case 'jump':{if(!run||run.modal)break;let t=+v;if(t===run.i)t=run.i+1;
+      if(t>run.i)run.done+=t-run.i;run.paused=false;
+      if(t>=run.items.length){run.done=Math.min(run.done,run.items.length);finishRun(true);break}
+      run.i=t;run.rep=0;renderPlay();enter('intro');break}
     case 'pause':run.paused=!run.paused;if(run.paused){hush();say('잠깐 쉬어 갈게요. 준비되시면 계속을 눌러 주세요.')}renderPlay();break;
     case 'quit':run.modal='quit';hush();renderPlay();break;
     case 'quitno':run.modal=null;renderPlay();break;
